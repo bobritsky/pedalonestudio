@@ -83,3 +83,32 @@ code{padding:2px 5px;border-radius:4px;background:#1d2330;color:#e1d8f9;font-siz
 .legal-content a{color:#c9b5ff;text-decoration:underline;text-underline-offset:3px}
 .legal-callout{padding:20px 22px;border:1px solid #584a72;border-radius:10px;background:#171425;color:#c9cedb!important}
 @media(max-width:800px){.legal-main{padding-top:55px}.legal-layout{grid-template-columns:1fr;gap:35px}.legal-nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.legal-header{margin-bottom:38px}}
+
+/* Concise landing page: two license options, shared delivery details. */
+.hero{grid-template-columns:46% 54%;min-height:590px;padding-block:64px}
+.hero-copy{padding-bottom:0}
+.hero h1{font-size:clamp(42px,4.5vw,65px);letter-spacing:-.055em;white-space:normal}
+.hero-visual{width:760px;margin-left:32px}
+.section{padding-block:64px}
+.section h2{font-size:clamp(32px,3.5vw,46px);letter-spacing:-.045em}
+.section-heading{margin-bottom:30px}
+.kicker{margin-bottom:14px}
+.offer-title{margin:0;font-size:25px;letter-spacing:-.025em}
+.trial-card .offer-title{color:#c2d5f5}
+.paid-card .offer-title{color:#d4c6ff}
+.price-card .price{margin-top:20px;font-size:54px}
+.price-card .price-sub{margin-bottom:20px}
+.price-card ul{padding-bottom:22px}
+.delivery-note{max-width:750px;margin:24px auto 0;color:#b3bccd;text-align:center;font-size:14px;line-height:1.7}
+.terms-consent{margin-top:12px}
+.setup-grid{grid-template-columns:1fr 1.1fr;gap:70px}
+.setup-intro{margin-top:20px}
+.publisher-summary{max-width:900px;text-align:center}
+.publisher-summary h2{font-size:28px}
+.publisher-summary p{margin:18px 0 0;color:#b3bccd;font-size:14px;line-height:1.75}
+.publisher-summary a{color:#c9b5ff;text-decoration:underline;text-underline-offset:3px}
+.footer-bottom{font-size:12px;color:#939eb1}
+.footer-bottom #year{display:inline!important}
+.faq-list summary{list-style-position:inside}
+@media(max-width:520px){.strip-inner span:last-child{display:inline}.strip-inner b{display:none}.strip-inner{gap:10px 18px}}
+@media(max-width:800px){.hero{display:block;padding-block:45px}.hero-visual{width:100%;margin:36px 0 0;transform:none}.section{padding-block:44px}.setup-grid{grid-template-columns:1fr;gap:25px}.price-card{max-width:none}.hero h1{font-size:clamp(42px,7vw,60px)}}
