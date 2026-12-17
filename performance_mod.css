@@ -98,3 +98,13 @@
     background: #101928;
   }
 }
+
+.mod-install-guide { margin-top: 1rem; }
+.mod-install-guide ol {
+  margin: .65rem 0 0;
+  padding-inline-start: 1.35rem;
+  line-height: 1.5;
+}
+.mod-install-guide li + li { margin-top: .45rem; }
+.mod-install-guide code { overflow-wrap: anywhere; }
+.mod-install-guide a { color: #a6baff; text-decoration: underline; }

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#080b13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="performance_mod.css?v=3">
+  <link rel="stylesheet" href="performance_mod.css?v=4">
   <title>HX ONE PERFORMANCE MOD | PEDAL ONE STUDIO</title>
   <script defer src="vendor/pako-2.1.0.min.js"></script>
   <script defer src="vendor/js-md5-0.8.3.min.js"></script>
@@ -77,6 +77,22 @@
         <noscript><p>Enable JavaScript to generate the firmware locally.</p></noscript>
       </section>
     </form>
+
+    <section class="mod-panel mod-install-guide" aria-labelledby="install-guide">
+      <div class="mod-step">
+        <h2 id="install-guide">Install 9.10.00</h2>
+        <ol>
+          <li>Back up your presets with HX One Librarian, then close Librarian. Connect the powered HX One directly to your computer over USB and open Line 6 Central.</li>
+          <li>Select <strong>HX One</strong>, click <strong>Update From File</strong>, and choose <code>HX_One_v9.10.00_PERFORMANCE_MOD.hx1f</code>. Follow Central’s prompts.</li>
+          <li>Leave USB and power connected until Central finishes. Check for <strong>9.10.00</strong> on the pedal’s startup screen.</li>
+        </ol>
+      </div>
+      <div class="mod-step">
+        <h2>Roll back to official 3.83</h2>
+        <p>In Line 6 Central, select <strong>HX One</strong> and use <strong>Update From File</strong> with the original <code>HX_One_v3.83.0a_0xc12f13f1.hx1f</code> from Line 6. Wait for the update to finish, then check the startup version. If needed, restore your pre-mod backup with HX One Librarian.</p>
+        <p>If the update fails or the pedal will not boot normally, power it on while holding the <strong>left arrow button</strong> to enter update mode. The screen may stay blank. If Central offers to identify the device, select <strong>HX One</strong> and retry the official 3.83 file. See <a href="https://kb.line6.com/hx-one-failed-update-recovery-update-mode-instructions">Line 6’s HX One recovery instructions</a>.</p>
+      </div>
+    </section>
   </main>
 </body>
 </html>
