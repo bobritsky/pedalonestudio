@@ -7,45 +7,48 @@
   <meta name="theme-color" content="#080b13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="performance_mod.css">
+  <link rel="stylesheet" href="performance_mod.css?v=2">
   <title>HX ONE PERFORMANCE MOD | PEDAL ONE STUDIO</title>
   <script defer src="vendor/pako-2.1.0.min.js"></script>
   <script defer src="vendor/js-md5-0.8.3.min.js"></script>
   <script defer src="performance_mod_delta.js"></script>
-  <script defer src="performance_mod.js"></script>
+  <script defer src="performance_mod.js?v=2"></script>
 </head>
 <body>
   <main class="container mod-page">
     <header class="mod-header">
-      <p class="kicker">PEDAL ONE STUDIO / UNOFFICIAL FIRMWARE</p>
       <h1>HX ONE <em>PERFORMANCE MOD</em></h1>
-      <p>Build firmware 9.10.00 for the Line 6 HX One. The mod adds Stage Mode, custom parameter order, and a per-preset momentary or latching left footswitch.</p>
+      <p><strong>v9.10.00</strong> · Unofficial community firmware modification</p>
     </header>
-    <section class="mod-panel" aria-labelledby="download-stock">
-      <h2 id="download-stock">Get the official firmware</h2>
-      <p>On the Line 6 website, open <strong>Software Downloads</strong>. Choose <strong>HX One</strong>, <strong>Flash Memory</strong>, and <strong>Windows</strong>. Download version <strong>3.83</strong> and keep its original filename.</p>
-      <dl>
-        <dt>Filename</dt><dd><code>HX_One_v3.83.0a_0xc12f13f1.hx1f</code></dd>
-        <dt>File size</dt><dd>2,820,894 bytes (2.69 MiB)</dd>
-        <dt>MD5</dt><dd><code>c21734a915bd2db460756755b022d850</code></dd>
-      </dl>
-    </section>
-    <section class="mod-panel" aria-labelledby="generate">
-      <h2 id="generate">Build and save 9.10.00</h2>
-      <p>Your browser reads the official file, applies the patch, and verifies the result before saving it. The firmware stays on this computer.</p>
-      <form id="patch-form">
-        <label for="stock-file">Select the official .hx1f file</label>
-        <input type="file" id="stock-file" accept=".hx1f" required>
-        <button class="button button-primary" type="submit" id="build-firmware" disabled>Build firmware</button>
-      </form>
-      <p id="patch-status" class="mod-status" role="status" aria-live="polite"></p>
-      <a id="firmware-download" class="text-link" hidden>Save the verified firmware again</a>
-      <noscript><p>Enable JavaScript to build the firmware locally.</p></noscript>
-    </section>
-    <aside class="mod-note" aria-labelledby="install">
-      <h2 id="install">Before installing</h2>
-      <p>This is an unofficial modification for the HX One. Line 6 does not support it. Back up your presets with HX One Librarian and keep the official file for rollback. Installing modified firmware can damage the pedal and affect warranty coverage. Generating the file here does not connect to or flash your pedal.</p>
-    </aside>
+    <form id="patch-form" class="mod-panel">
+      <section class="mod-step" aria-labelledby="download-stock">
+        <h2 id="download-stock">1. Download official Line 6 firmware</h2>
+        <p>In Software Downloads, choose <strong>HX One</strong>, <strong>Flash Memory</strong>, and <strong>Windows</strong>. Download <strong>3.83</strong> and keep its original filename.</p>
+        <a class="button mod-secondary" href="https://line6.com/software/" target="_blank" rel="noopener noreferrer">Download from Line 6 <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="mod-step" aria-labelledby="select-stock">
+        <h2 id="select-stock">2. Select your original firmware file</h2>
+        <label for="stock-file" class="mod-filename"><code>HX_One_v3.83.0a_0xc12f13f1.hx1f</code></label>
+        <input type="file" id="stock-file" accept=".hx1f" required aria-describedby="source-status">
+        <p id="source-status" class="mod-status" role="status"></p>
+      </section>
+
+      <section class="mod-step" aria-labelledby="before-generating">
+        <h2 id="before-generating">3. Before generating</h2>
+        <p>This is an unofficial modification for the HX One. Line 6 does not support it. Back up your presets with HX One Librarian and keep the official 3.83 firmware file for rollback. Installing modified firmware can damage the pedal and affect warranty coverage. Install it at your own risk. Generating the file here does not connect to or flash your pedal.</p>
+        <fieldset class="mod-checks" aria-labelledby="before-generating">
+          <label><input type="checkbox" required> I have backed up my presets</label>
+          <label><input type="checkbox" required> I understand the warranty implications</label>
+          <label><input type="checkbox" required> I understand the installation risks</label>
+        </fieldset>
+        <button class="button button-primary" type="submit" id="build-firmware" disabled>Generate custom firmware</button>
+        <p class="mod-local">Processing happens locally in your browser.</p>
+        <p id="patch-status" class="mod-status" role="status"></p>
+        <a id="firmware-download" class="text-link" hidden>Save the verified firmware again</a>
+        <noscript><p>Enable JavaScript to generate the firmware locally.</p></noscript>
+      </section>
+    </form>
   </main>
 </body>
 </html>

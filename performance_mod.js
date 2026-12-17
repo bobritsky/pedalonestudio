@@ -12,7 +12,7 @@
     return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
   }
 
-  async function buildFirmware(file) {
+  async function verifyStock(file) {
     if (file.name !== stockName) {
       throw new Error("Choose the official file named " + stockName + ".");
     }
@@ -21,11 +21,16 @@
     }
 
     const stock = new Uint8Array(await file.arrayBuffer());
-    const { stockSha256, outputSha256, outputSize, edits } = globalThis.performanceModDelta;
+    const { stockSha256 } = globalThis.performanceModDelta;
     if (md5(stock) !== stockMd5 || await sha256(stock) !== stockSha256) {
       throw new Error("The file checksum does not match the official firmware. Download a fresh copy from Line 6.");
     }
 
+    return stock;
+  }
+
+  async function buildFirmware(stock) {
+    const { outputSha256, outputSize, edits } = globalThis.performanceModDelta;
     const stockHeader = new DataView(stock.buffer, 0, headerSize);
     const mainSize = stockHeader.getUint32(92);
     const original = pako.inflate(stock.subarray(headerSize));
@@ -70,30 +75,66 @@
   const picker = document.querySelector("#stock-file");
   const button = document.querySelector("#build-firmware");
   const status = document.querySelector("#patch-status");
+  const sourceStatus = document.querySelector("#source-status");
   const download = document.querySelector("#firmware-download");
+  const acknowledgements = [...form.querySelectorAll('input[type="checkbox"]')];
   let downloadUrl;
+  let verifiedStock;
+  let selection = 0;
+  let building = false;
 
-  picker.addEventListener("change", () => {
+  function updateButton() {
+    button.disabled = building || !verifiedStock || acknowledgements.some(box => !box.checked);
+  }
+
+  for (const box of acknowledgements) {
+    box.addEventListener("change", updateButton);
+  }
+
+  async function verifySelection() {
+    const current = ++selection;
     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
     downloadUrl = undefined;
     download.removeAttribute("href");
     download.hidden = true;
-    button.disabled = !picker.files.length;
+    verifiedStock = undefined;
+    updateButton();
     status.textContent = "";
     delete status.dataset.error;
-  });
+    delete sourceStatus.dataset.error;
+    delete sourceStatus.dataset.verified;
+
+    const file = picker.files[0];
+    sourceStatus.textContent = file ? "Checking the official firmware…" : "";
+    if (!file) return;
+    try {
+      const bytes = await verifyStock(file);
+      if (current !== selection) return;
+      verifiedStock = bytes;
+      sourceStatus.dataset.verified = "true";
+      sourceStatus.textContent = "✓ Original firmware verified · Compatible version 3.83.00";
+    } catch (error) {
+      if (current !== selection) return;
+      sourceStatus.dataset.error = "true";
+      sourceStatus.textContent = error instanceof Error ? error.message : "Could not verify the firmware.";
+    }
+    updateButton();
+  }
+
+  picker.addEventListener("change", verifySelection);
+  window.addEventListener("pageshow", verifySelection);
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!picker.files.length || button.disabled) return;
-    const file = picker.files[0];
-    button.disabled = picker.disabled = true;
+    if (button.disabled || !verifiedStock) return;
+    building = picker.disabled = true;
+    updateButton();
     delete status.dataset.error;
-    status.textContent = "Checking the source and building the firmware…";
+    status.textContent = "Generating the firmware…";
     try {
       // Let the browser paint the progress message before synchronous compression.
       await new Promise(resolve => setTimeout(resolve, 50));
-      const bytes = await buildFirmware(file);
+      const bytes = await buildFirmware(verifiedStock);
       if (downloadUrl) URL.revokeObjectURL(downloadUrl);
       downloadUrl = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
       download.href = downloadUrl;
@@ -105,7 +146,8 @@
       status.dataset.error = "true";
       status.textContent = error instanceof Error ? error.message : "Could not build the firmware.";
     } finally {
-      button.disabled = picker.disabled = false;
+      building = picker.disabled = false;
+      updateButton();
     }
   });
 })();

@@ -1,35 +1,49 @@
 .mod-page {
-  max-width: 860px;
-  padding-block: clamp(40px, 8vw, 100px);
+  max-width: 720px;
+  padding-block: clamp(1.5rem, 5vw, 3.5rem);
 }
-.mod-header { margin-bottom: 2rem; }
+.mod-header { margin-bottom: 1.5rem; }
 .mod-header h1 {
-  font-size: clamp(2.35rem, 7vw, 4.6rem);
-  line-height: 1;
-  margin-block: .6rem 1rem;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.05;
+  margin: 0 0 .6rem;
 }
 .mod-header em { color: #a6baff; font-style: normal; }
-.mod-page p { line-height: 1.6; }
-.mod-panel, .mod-note {
-  padding: clamp(1rem, 4vw, 1.8rem);
-  margin-top: 1rem;
+.mod-header p, .mod-local { color: #aebbd1; }
+.mod-header p { margin: 0; }
+.mod-panel {
   border: 1px solid #34405a;
   border-radius: 16px;
   background: #111827;
 }
-.mod-panel h2, .mod-note h2 { margin: 0; font-size: 1.25rem; }
-.mod-note { border-color: #685631; background: #191710; }
-.mod-page dl {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: .55rem 1rem;
-  font-size: .9rem;
-  margin-bottom: 0;
+.mod-step { padding: clamp(1rem, 4vw, 1.5rem); }
+.mod-step + .mod-step { border-top: 1px solid #34405a; }
+.mod-step h2 { margin: 0; font-size: 1.125rem; }
+.mod-step p { margin: .65rem 0; line-height: 1.5; }
+.mod-page .mod-secondary {
+  border: 1px solid #536588;
+  padding: .45rem .75rem;
+  min-height: 0;
 }
-.mod-page dd { margin: 0; overflow-wrap: anywhere; }
-.mod-page form { display: grid; gap: .8rem; justify-items: start; }
+.mod-filename {
+  display: block;
+  margin: .65rem 0 .5rem;
+  overflow-wrap: anywhere;
+  color: #aebbd1;
+}
 #stock-file { max-width: 100%; color: inherit; }
+.mod-checks {
+  display: grid;
+  gap: .5rem;
+  border: 0;
+  padding: 0;
+  margin: .85rem 0 1rem;
+}
+.mod-checks label { display: flex; align-items: baseline; gap: .55rem; }
+.mod-checks input { margin: 0; accent-color: #a6baff; }
 #build-firmware:disabled { opacity: .6; cursor: default; }
 .mod-status:empty { display: none; }
 .mod-status[data-error] { color: #ffb2a9; }
+.mod-status[data-verified] { color: #91e3bc; }
+.mod-local { font-size: .9rem; }
 .mod-page [hidden] { display: none; }
