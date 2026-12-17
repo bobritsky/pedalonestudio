@@ -1,5 +1,5 @@
 .mod-page {
-  max-width: 720px;
+  max-width: 1080px;
   padding-block: clamp(1.5rem, 5vw, 3.5rem);
 }
 .mod-header { margin-bottom: 1.5rem; }
@@ -47,3 +47,54 @@
 .mod-status[data-verified] { color: #91e3bc; }
 .mod-local { font-size: .9rem; }
 .mod-page [hidden] { display: none; }
+
+.mod-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-bottom: 1.75rem;
+}
+.mod-feature {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #34405a;
+  border-radius: 12px;
+  background: #111827;
+}
+.mod-feature-hero {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+}
+.mod-feature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.mod-feature-hero img { flex: 1; min-height: 0; }
+.mod-feature figcaption {
+  display: grid;
+  gap: .15rem;
+  padding: .65rem .75rem;
+  font-size: .85rem;
+  line-height: 1.35;
+}
+.mod-feature figcaption span, .mod-gallery-note { color: #aebbd1; }
+.mod-gallery-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: .75rem;
+}
+.mod-panel { max-width: 720px; margin-inline: auto; }
+@media (max-width: 640px) {
+  .mod-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mod-feature-hero { grid-column: 1 / -1; grid-row: auto; }
+  .mod-feature-hero img {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #101928;
+  }
+}
