@@ -108,3 +108,19 @@
 .mod-install-guide li + li { margin-top: .45rem; }
 .mod-install-guide code { overflow-wrap: anywhere; }
 .mod-install-guide a { color: #a6baff; text-decoration: underline; }
+
+.mod-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .9rem 1.35rem;
+  margin-bottom: 1.5rem;
+}
+.mod-benefits > div {
+  border-top: 1px solid #34405a;
+  padding-top: .75rem;
+}
+.mod-benefits h2 { margin: 0 0 .35rem; font-size: 1rem; line-height: 1.3; }
+.mod-benefits p { margin: 0; color: #aebbd1; font-size: .9rem; line-height: 1.5; }
+@media (max-width: 640px) {
+  .mod-benefits { grid-template-columns: 1fr; }
+}
