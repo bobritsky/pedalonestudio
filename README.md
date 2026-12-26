@@ -4,7 +4,7 @@ Static GitHub Pages site for the independent PEDAL ONE STUDIO editor and librari
 
 ## Checkout and release versions
 
-The landing page shows the trial and full license for Windows x64 and for macOS. Each Mac card names both supported architectures, Apple Silicon and Intel. The cards use the existing Polar trial and paid checkout links. `download-config.json` is reserved for a future public artifact and is not loaded by the current page.
+The landing page shows separate trial and full-license cards for Windows x64, Mac Intel, and Mac Apple Silicon. The Mac cards share the Mac trial and paid checkouts. Polar grants both Mac downloads, and customers choose the file for their processor. `download-config.json` is reserved for a future public artifact and is not loaded by the current page.
 
 `latest.json` has release entries for `windows-x86_64`, `macos-arm64`, and `macos-x86_64`. Keep the top-level `version` equal to `releases.windows-x86_64.version` for older Windows builds.
 
