@@ -4,7 +4,7 @@ Static GitHub Pages site for the independent PEDAL ONE STUDIO editor and librari
 
 ## Checkout and release versions
 
-The landing page shows a trial and full-license card for Windows x64 and a trial and full-license card for Mac. Both Mac offers grant the Apple Silicon and Intel downloads. Customers choose the file for their processor. `download-config.json` is reserved for a future public artifact and is not loaded by the current page.
+The landing page has a free-trial card and a full-license card. Each has separate Windows x64 and macOS checkout buttons. Both Mac checkouts grant the Apple Silicon and Intel downloads. `download-config.json` is reserved for a future public artifact and is not loaded by the current page.
 
 `latest.json` has release entries for `windows-x86_64`, `macos-arm64`, and `macos-x86_64`. Keep the top-level `version` equal to `releases.windows-x86_64.version` for older Windows builds.
 
